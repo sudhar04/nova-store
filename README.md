@@ -60,6 +60,31 @@ The project follows a client-server architecture, with a React frontend communic
 
 ---
 
+## 🌐 Live Demo
+
+🚀 **Experience NOVA STORE Live!**
+
+Visit the deployed application:
+
+### 🛍️ Frontend Website
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_NOVA_STORE-blue?style=for-the-badge&logo=vercel)](https://nova-store-website.vercel.app/)
+
+🔗 **Website:** https://nova-store-website.vercel.app/
+
+### ⚙️ Backend API
+[![Backend](https://img.shields.io/badge/Backend-Render-purple?style=for-the-badge&logo=render)](https://nova-store-backend-l3mn.onrender.com/)
+
+🔗 **API Health Check:** https://nova-store-backend-l3mn.onrender.com/
+
+### ☁️ Deployment
+
+- Frontend: Vercel
+- Backend: Render
+- Database: TiDB Cloud
+- Source Code: GitHub
+
+---
+
 ## ✨ Features
 
 ### 🏠 User Interface
