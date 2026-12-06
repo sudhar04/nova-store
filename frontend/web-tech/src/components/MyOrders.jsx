@@ -2,30 +2,8 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import api from "../services/api";
 
-interface OrderItem {
-  id: number;
-  product_id: number;
-  product_name: string;
-  price: string | number;
-  quantity: number;
-}
-
-interface Order {
-  id: number;
-  total_amount: string | number;
-  status: string;
-  shipping_address: string;
-  created_at: string;
-  items: OrderItem[];
-}
-
-interface MyOrdersProps {
-  token: string;
-  visible: boolean;
-}
-
-const MyOrders = ({ token, visible }: MyOrdersProps) => {
-  const [orders, setOrders] = useState<Order[]>([]);
+const MyOrders = ({ token, visible }) => {
+  const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -44,7 +22,7 @@ const MyOrders = ({ token, visible }: MyOrdersProps) => {
         });
 
         setOrders(response.data.orders || []);
-      } catch (err: unknown) {
+      } catch (err) {
         if (axios.isAxiosError(err)) {
           setError(
             err.response?.data?.message ||
@@ -61,12 +39,12 @@ const MyOrders = ({ token, visible }: MyOrdersProps) => {
     fetchOrders();
   }, [token, visible]);
 
-  const formatPrice = (price: number | string) =>
+  const formatPrice = (price) =>
     `₹${Number(price).toLocaleString("en-IN", {
       maximumFractionDigits: 2,
     })}`;
 
-  const formatDate = (date: string) =>
+  const formatDate = (date) =>
     new Date(date).toLocaleString("en-IN", {
       dateStyle: "medium",
       timeStyle: "short",
@@ -179,3 +157,4 @@ const MyOrders = ({ token, visible }: MyOrdersProps) => {
 };
 
 export default MyOrders;
+

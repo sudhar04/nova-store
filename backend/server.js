@@ -1,10 +1,11 @@
-import express, { Request, Response } from "express";
+import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import db from "./config/database";
-import productRoutes from "./routes/productRoutes";
-import authRoutes from "./routes/authRoutes";
-import orderRoutes from "./routes/orderRoutes";
+
+import db from "./config/database.js";
+import productRoutes from "./routes/productRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+import orderRoutes from "./routes/orderRoutes.js";
 
 dotenv.config();
 
@@ -27,7 +28,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Health check
-app.get("/", (_req: Request, res: Response) => {
+app.get("/", (_req, res) => {
   res.status(200).json({
     success: true,
     message: "NOVA STORE API is running",
@@ -40,7 +41,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/orders", orderRoutes);
 
 // 404 handler
-app.use((_req: Request, res: Response) => {
+app.use((_req, res) => {
   res.status(404).json({
     success: false,
     message: "API route not found",
@@ -51,7 +52,7 @@ app.use((_req: Request, res: Response) => {
 const PORT = Number(process.env.PORT) || 5000;
 
 // Start server
-const startServer = async (): Promise<void> => {
+const startServer = async () => {
   try {
     await db.query("SELECT 1");
 
@@ -67,3 +68,4 @@ const startServer = async (): Promise<void> => {
 };
 
 startServer();
+

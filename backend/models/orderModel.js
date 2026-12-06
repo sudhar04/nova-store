@@ -1,55 +1,19 @@
-import pool from "../config/database";
-import {
-  ResultSetHeader,
-  RowDataPacket,
-} from "mysql2";
-import type { PoolConnection } from "mysql2/promise";
-
-export interface OrderProduct {
-  productId: number;
-  quantity: number;
-}
-
-export interface OrderItem extends RowDataPacket {
-  id: number;
-  order_id: number;
-  product_id: number;
-  product_name: string;
-  price: string;
-  quantity: number;
-}
-
-export interface Order extends RowDataPacket {
-  id: number;
-  user_id: number;
-  total_amount: string;
-  status: string;
-  shipping_address: string;
-  created_at: Date;
-}
+import pool from "../config/database.js";
 
 class OrderModel {
-  static async createOrder(
-    userId: number,
-    items: OrderProduct[],
-    shippingAddress: string
-  ): Promise<number> {
-    const connection: PoolConnection = await pool.getConnection();
+  // Create a new order
+  static async createOrder(userId, items, shippingAddress) {
+    const connection = await pool.getConnection();
 
     try {
       await connection.beginTransaction();
 
       let totalAmount = 0;
 
-      const productDetails: {
-        id: number;
-        name: string;
-        price: number;
-        quantity: number;
-      }[] = [];
+      const productDetails = [];
 
       for (const item of items) {
-        const [rows] = await connection.execute<RowDataPacket[]>(
+        const [rows] = await connection.execute(
           `SELECT id, name, price
            FROM products
            WHERE id = ?
@@ -74,13 +38,12 @@ class OrderModel {
         });
       }
 
-      const [orderResult] =
-        await connection.execute<ResultSetHeader>(
-          `INSERT INTO orders
-           (user_id, total_amount, shipping_address)
-           VALUES (?, ?, ?)`,
-          [userId, totalAmount, shippingAddress]
-        );
+      const [orderResult] = await connection.execute(
+        `INSERT INTO orders
+         (user_id, total_amount, shipping_address)
+         VALUES (?, ?, ?)`,
+        [userId, totalAmount, shippingAddress]
+      );
 
       const orderId = orderResult.insertId;
 
@@ -110,10 +73,9 @@ class OrderModel {
     }
   }
 
-  static async getOrdersByUser(
-    userId: number
-  ): Promise<Order[]> {
-    const [rows] = await pool.execute<Order[]>(
+  // Get orders belonging to a user
+  static async getOrdersByUser(userId) {
+    const [rows] = await pool.execute(
       `SELECT id, user_id, total_amount, status,
               shipping_address, created_at
        FROM orders
@@ -125,10 +87,9 @@ class OrderModel {
     return rows;
   }
 
-  static async getOrderItems(
-    orderId: number
-  ): Promise<OrderItem[]> {
-    const [rows] = await pool.execute<OrderItem[]>(
+  // Get items belonging to an order
+  static async getOrderItems(orderId) {
+    const [rows] = await pool.execute(
       `SELECT id, order_id, product_id,
               product_name, price, quantity
        FROM order_items
@@ -141,3 +102,4 @@ class OrderModel {
 }
 
 export default OrderModel;
+

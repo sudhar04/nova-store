@@ -1,12 +1,7 @@
-import { Request, Response } from "express";
-import OrderModel, {
-  OrderProduct,
-} from "../models/orderModel";
+import OrderModel from "../models/orderModel.js";
 
-export const createOrder = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
+// CREATE ORDER
+export const createOrder = async (req, res) => {
   try {
     const userId = req.userId;
     const { items, shippingAddress } = req.body;
@@ -33,7 +28,7 @@ export const createOrder = async (
     }
 
     const validItems = items.every(
-      (item: any) =>
+      (item) =>
         Number.isInteger(item.productId) &&
         item.productId > 0 &&
         Number.isInteger(item.quantity) &&
@@ -49,12 +44,10 @@ export const createOrder = async (
       return;
     }
 
-    const normalizedItems: OrderProduct[] = items.map(
-      (item: any) => ({
-        productId: item.productId,
-        quantity: item.quantity,
-      })
-    );
+    const normalizedItems = items.map((item) => ({
+      productId: item.productId,
+      quantity: item.quantity,
+    }));
 
     const orderId = await OrderModel.createOrder(
       userId,
@@ -77,10 +70,8 @@ export const createOrder = async (
   }
 };
 
-export const getMyOrders = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
+// GET MY ORDERS
+export const getMyOrders = async (req, res) => {
   try {
     const userId = req.userId;
 
@@ -115,3 +106,4 @@ export const getMyOrders = async (
     });
   }
 };
+

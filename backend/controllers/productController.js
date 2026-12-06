@@ -1,11 +1,7 @@
-import { Request, Response } from "express";
-import ProductModel from "../models/productModel";
+import ProductModel from "../models/productModel.js";
 
 // GET ALL PRODUCTS
-export const getProducts = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
+export const getProducts = async (req, res) => {
   try {
     const products = await ProductModel.getAllProducts();
 
@@ -25,10 +21,7 @@ export const getProducts = async (
 };
 
 // GET SINGLE PRODUCT
-export const getProduct = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
+export const getProduct = async (req, res) => {
   try {
     const id = Number(req.params.id);
 
@@ -63,3 +56,4 @@ export const getProduct = async (
     });
   }
 };
+

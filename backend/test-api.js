@@ -4,18 +4,14 @@ dotenv.config();
 
 const BASE_URL = "http://localhost:5000";
 
-async function testAPI(
-  title: string,
-  url: string,
-  options?: RequestInit
-): Promise<any> {
+async function testAPI(title, url, options) {
   console.log(`\n========== ${title} ==========`);
 
   try {
     const response = await fetch(url, options);
     const text = await response.text();
 
-    let data: any;
+    let data;
 
     try {
       data = JSON.parse(text);
@@ -40,7 +36,7 @@ async function testAPI(
   }
 }
 
-async function runTests(): Promise<void> {
+async function runTests() {
   console.log("NOVA STORE API TEST STARTED");
 
   // 1. Test Products API
@@ -103,18 +99,22 @@ async function runTests(): Promise<void> {
   }
 
   console.log("\n========== TEST SUMMARY ==========");
+
   console.log(
     "Products API:",
     products?.success ? "PASSED" : "FAILED"
   );
+
   console.log(
     "Registration API:",
     registration?.success ? "PASSED" : "FAILED"
   );
+
   console.log(
     "Login API:",
     login?.success ? "PASSED" : "FAILED"
   );
+
   console.log(
     "Profile API:",
     token ? "CHECK RESPONSE ABOVE" : "NOT TESTED"
@@ -127,3 +127,4 @@ runTests().catch((error) => {
   console.error("Test execution error:", error);
   process.exitCode = 1;
 });
+

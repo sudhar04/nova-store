@@ -1,34 +1,27 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import CategorySection from "./components/CategorySection";
-import ProductSection from "./components/ProductSection";
-import Cart from "./components/Cart";
-import Footer from "./components/Footer";
-import MyOrders from "./components/MyOrders";
-import type { Product, CartItem } from "./types";
-import api from "./services/api";
+import Navbar from "./components/Navbar.jsx";
+import Hero from "./components/Hero.jsx";
+import CategorySection from "./components/CategorySection.jsx";
+import ProductSection from "./components/ProductSection.jsx";
+import Cart from "./components/Cart.jsx";
+import Footer from "./components/Footer.jsx";
+import MyOrders from "./components/MyOrders.jsx";
 
-interface User {
-  id: number;
-  name: string;
-  email: string;
-}
-
-type AuthMode = "login" | "register";
+import api from "./services/api.js";
 
 function App() {
-  const [cart, setCart] = useState<CartItem[]>([]);
+  const [cart, setCart] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [showOrders, setShowOrders] = useState(false);
+
   const [token, setToken] = useState(
     () => localStorage.getItem("nova_token") || ""
   );
 
-  const [user, setUser] = useState<User | null>(null);
-  const [authMode, setAuthMode] = useState<AuthMode>("login");
+  const [user, setUser] = useState(null);
+  const [authMode, setAuthMode] = useState("login");
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -40,7 +33,7 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const [orderId, setOrderId] = useState<number | null>(null);
+  const [orderId, setOrderId] = useState(null);
 
   // Restore the logged-in customer when the page reloads.
   useEffect(() => {
@@ -66,7 +59,7 @@ function App() {
   }, [token]);
 
   // Product cart functions.
-  const handleAddToCart = (product: Product) => {
+  const handleAddToCart = (product) => {
     setCart((previous) => {
       const existingItem = previous.find(
         (item) => item.id === product.id
@@ -84,7 +77,7 @@ function App() {
     });
   };
 
-  const handleUpdateQuantity = (id: number, quantity: number) => {
+  const handleUpdateQuantity = (id, quantity) => {
     if (quantity < 1 || quantity > 100) return;
 
     setCart((previous) =>
@@ -94,7 +87,7 @@ function App() {
     );
   };
 
-  const handleRemoveItem = (id: number) => {
+  const handleRemoveItem = (id) => {
     setCart((previous) =>
       previous.filter((item) => item.id !== id)
     );
@@ -112,7 +105,7 @@ function App() {
   );
 
   // Customer registration and login.
-  const handleAuthSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleAuthSubmit = async (event) => {
     event.preventDefault();
 
     setLoading(true);
@@ -149,7 +142,7 @@ function App() {
           ? "Registration successful. You are now logged in."
           : "Login successful."
       );
-    } catch (error: unknown) {
+    } catch (error) {
       if (axios.isAxiosError(error)) {
         setErrorMessage(
           error.response?.data?.message || "Authentication failed."
@@ -165,9 +158,7 @@ function App() {
   };
 
   // Place an order through the protected backend endpoint.
-  const handlePlaceOrder = async (
-    event: FormEvent<HTMLFormElement>
-  ) => {
+  const handlePlaceOrder = async (event) => {
     event.preventDefault();
 
     if (!token) {
@@ -214,7 +205,7 @@ function App() {
       setCart([]);
       setShippingAddress("");
       setCheckoutOpen(false);
-    } catch (error: unknown) {
+    } catch (error) {
       if (axios.isAxiosError(error)) {
         setErrorMessage(
           error.response?.data?.message || "Unable to place your order."
@@ -247,7 +238,6 @@ function App() {
     }, 100);
   };
 
-
   const handleMyOrders = () => {
     if (!token) return;
 
@@ -259,8 +249,6 @@ function App() {
       });
     }, 100);
   };
-
-
 
   const handleAccountClick = () => {
     setCheckoutOpen(true);
@@ -277,7 +265,6 @@ function App() {
 
   return (
     <>
-      
       <Navbar
         cartCount={cartCount}
         searchTerm={searchTerm}
@@ -286,7 +273,6 @@ function App() {
         onMyOrders={handleMyOrders}
         onAccountClick={handleAccountClick}
       />
-
 
       <main>
         <Hero />
@@ -322,7 +308,11 @@ function App() {
                 <div className="card shadow-sm">
                   <div className="card-body p-4">
                     <h2 className="mb-4">
-                      {user ? (cart.length > 0 ? "Checkout" : "My Account") : "Customer Account"}
+                      {user
+                        ? cart.length > 0
+                          ? "Checkout"
+                          : "My Account"
+                        : "Customer Account"}
                     </h2>
 
                     {user ? (
@@ -334,61 +324,61 @@ function App() {
                         </div>
 
                         {cart.length > 0 ? (
-                      <form onSubmit={handlePlaceOrder}>
-                          <div className="mb-3">
-                            <label
-                              htmlFor="shippingAddress"
-                              className="form-label"
-                            >
-                              Shipping Address
-                            </label>
+                          <form onSubmit={handlePlaceOrder}>
+                            <div className="mb-3">
+                              <label
+                                htmlFor="shippingAddress"
+                                className="form-label"
+                              >
+                                Shipping Address
+                              </label>
 
-                            <textarea
-                              id="shippingAddress"
-                              className="form-control"
-                              rows={4}
-                              placeholder="Enter your full delivery address"
-                              value={shippingAddress}
-                              onChange={(event) =>
-                                setShippingAddress(event.target.value)
-                              }
-                              minLength={10}
-                              required
-                            />
-                          </div>
-
-                          <div className="d-flex justify-content-between mb-3">
-                            <strong>Order Total</strong>
-                            <strong>
-                              ₹
-                              {cart
-                                .reduce(
-                                  (total, item) =>
-                                    total +
-                                    Number(item.price) * item.quantity,
-                                  0
-                                )
-                                .toLocaleString("en-IN")}
-                            </strong>
-                          </div>
-
-                          <button
-                            type="submit"
-                            className="btn btn-success w-100"
-                            disabled={loading}
-                          >
-                            {loading ? "Placing Order..." : "Place Order"}
-                          </button>
-                          </form>
-                          ) : (
-                            <div className="alert alert-info">
-                              <h5>Welcome, {user.name}!</h5>
-                              <p className="mb-0">
-                                You are logged in as {user.email}.
-                                Add products to your cart to place an order.
-                              </p>
+                              <textarea
+                                id="shippingAddress"
+                                className="form-control"
+                                rows={4}
+                                placeholder="Enter your full delivery address"
+                                value={shippingAddress}
+                                onChange={(event) =>
+                                  setShippingAddress(event.target.value)
+                                }
+                                minLength={10}
+                                required
+                              />
                             </div>
-                          )}
+
+                            <div className="d-flex justify-content-between mb-3">
+                              <strong>Order Total</strong>
+                              <strong>
+                                ₹
+                                {cart
+                                  .reduce(
+                                    (total, item) =>
+                                      total +
+                                      Number(item.price) * item.quantity,
+                                    0
+                                  )
+                                  .toLocaleString("en-IN")}
+                              </strong>
+                            </div>
+
+                            <button
+                              type="submit"
+                              className="btn btn-success w-100"
+                              disabled={loading}
+                            >
+                              {loading ? "Placing Order..." : "Place Order"}
+                            </button>
+                          </form>
+                        ) : (
+                          <div className="alert alert-info">
+                            <h5>Welcome, {user.name}!</h5>
+                            <p className="mb-0">
+                              You are logged in as {user.email}.
+                              Add products to your cart to place an order.
+                            </p>
+                          </div>
+                        )}
 
                         <button
                           type="button"
@@ -491,6 +481,7 @@ function App() {
                           {authMode === "login"
                             ? "Don't have an account?"
                             : "Already have an account?"}{" "}
+
                           <button
                             type="button"
                             className="btn btn-link p-0"
@@ -502,9 +493,7 @@ function App() {
                               setMessage("");
                             }}
                           >
-                            {authMode === "login"
-                              ? "Register"
-                              : "Login"}
+                            {authMode === "login" ? "Register" : "Login"}
                           </button>
                         </p>
                       </>
@@ -554,6 +543,7 @@ function App() {
 }
 
 export default App;
+
 
 
 

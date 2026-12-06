@@ -2,11 +2,12 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "type": "module",
+  "main": "server.js",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js"
+    "dev": "nodemon server.js",
+    "build": "node --check server.js",
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "",
@@ -32,3 +33,4 @@
     "typescript": "^5.9.3"
   }
 }
+

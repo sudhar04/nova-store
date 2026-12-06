@@ -6,30 +6,21 @@ import {
   FaSearch,
 } from "react-icons/fa";
 
-import type { Product } from "../types";
 import api from "../services/api";
-
-interface ProductSectionProps {
-  onAddToCart: (product: Product) => void;
-  searchTerm: string;
-  onSearchChange: (value: string) => void;
-}
-
-type SortOption = "default" | "low-high" | "high-low" | "rating";
 
 const ProductSection = ({
   onAddToCart,
   searchTerm,
   onSearchChange,
-}: ProductSectionProps) => {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [favorites, setFavorites] = useState<number[]>([]);
+}) => {
+  const [products, setProducts] = useState([]);
+  const [favorites, setFavorites] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   // Search, category and sorting states
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [sortOption, setSortOption] = useState<SortOption>("default");
+  const [sortOption, setSortOption] = useState("default");
 
   // Fetch products from backend API
   const fetchProducts = useCallback(async () => {
@@ -117,7 +108,7 @@ const ProductSection = ({
   }, [products, searchTerm, selectedCategory, sortOption]);
 
   // Wishlist functionality
-  const toggleFavorite = (id: number) => {
+  const toggleFavorite = (id) => {
     setFavorites((previous) =>
       previous.includes(id)
         ? previous.filter((item) => item !== id)
@@ -205,9 +196,7 @@ const ProductSection = ({
           <select
             className="form-select"
             value={sortOption}
-            onChange={(e) =>
-              setSortOption(e.target.value as SortOption)
-            }
+            onChange={(e) => setSortOption(e.target.value)}
             aria-label="Sort products"
           >
             <option value="default">Default Sorting</option>
@@ -331,3 +320,4 @@ const ProductSection = ({
 };
 
 export default ProductSection;
+

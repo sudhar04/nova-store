@@ -1,4 +1,3 @@
-import type { CartItem } from "../types";
 import {
   FaTrash,
   FaPlus,
@@ -6,21 +5,13 @@ import {
   FaShoppingBag,
 } from "react-icons/fa";
 
-interface CartProps {
-  cartItems: CartItem[];
-  onUpdateQuantity: (id: number, quantity: number) => void;
-  onRemoveItem: (id: number) => void;
-  onContinueShopping: () => void;
-  onCheckout: () => void;
-}
-
 const Cart = ({
   cartItems,
   onUpdateQuantity,
   onRemoveItem,
   onContinueShopping,
   onCheckout,
-}: CartProps) => {
+}) => {
   const subtotal = cartItems.reduce(
     (total, item) => total + Number(item.price) * item.quantity,
     0
@@ -31,7 +22,7 @@ const Cart = ({
     0
   );
 
-  const formatPrice = (price: number) =>
+  const formatPrice = (price) =>
     `₹${price.toLocaleString("en-IN", {
       maximumFractionDigits: 2,
     })}`;
@@ -193,4 +184,5 @@ const Cart = ({
 };
 
 export default Cart;
+
 

@@ -7,15 +7,6 @@ import {
   FaClipboardList,
 } from "react-icons/fa";
 
-interface NavbarProps {
-  cartCount: number;
-  searchTerm: string;
-  onSearchChange: (value: string) => void;
-  isLoggedIn: boolean;
-  onMyOrders: () => void;
-  onAccountClick: () => void;
-}
-
 const Navbar = ({
   cartCount,
   searchTerm,
@@ -23,7 +14,7 @@ const Navbar = ({
   isLoggedIn,
   onMyOrders,
   onAccountClick,
-}: NavbarProps) => {
+}) => {
   return (
     <nav className="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
       <div className="container py-2">
@@ -51,6 +42,7 @@ const Navbar = ({
             className="search-box mx-lg-4 my-3 my-lg-0 flex-grow-1"
             onSubmit={(event) => {
               event.preventDefault();
+
               document.getElementById("products")?.scrollIntoView({
                 behavior: "smooth",
               });
@@ -113,4 +105,5 @@ const Navbar = ({
 };
 
 export default Navbar;
+
 

@@ -1,9 +1,11 @@
 import { Router } from "express";
+
 import {
   createOrder,
   getMyOrders,
-} from "../controllers/orderController";
-import authenticateToken from "../middleware/authMiddleware";
+} from "../controllers/orderController.js";
+
+import authenticateToken from "../middleware/authMiddleware.js";
 
 const router = Router();
 
@@ -12,3 +14,4 @@ router.post("/", authenticateToken, createOrder);
 router.get("/my-orders", authenticateToken, getMyOrders);
 
 export default router;
+

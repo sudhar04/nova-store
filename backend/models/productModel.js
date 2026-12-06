@@ -1,22 +1,9 @@
-import pool from "../config/database";
-import { RowDataPacket } from "mysql2";
-
-export interface Product extends RowDataPacket {
-  id: number;
-  name: string;
-  category: string;
-  price: number;
-  rating: number;
-  reviews: string | null;
-  image: string | null;
-  badge: string | null;
-  created_at: Date;
-}
+import pool from "../config/database.js";
 
 class ProductModel {
   // Get all products
-  static async getAllProducts(): Promise<Product[]> {
-    const [rows] = await pool.query<Product[]>(`
+  static async getAllProducts() {
+    const [rows] = await pool.query(`
       SELECT
         id,
         name,
@@ -35,10 +22,8 @@ class ProductModel {
   }
 
   // Get product by ID
-  static async getProductById(
-    id: number
-  ): Promise<Product | null> {
-    const [rows] = await pool.query<Product[]>(
+  static async getProductById(id) {
+    const [rows] = await pool.query(
       `
       SELECT
         id,
@@ -61,4 +46,5 @@ class ProductModel {
 }
 
 export default ProductModel;
+
 

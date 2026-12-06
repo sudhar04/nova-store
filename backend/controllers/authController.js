@@ -1,9 +1,8 @@
-import { Request, Response } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import UserModel from "../models/userModel";
+import UserModel from "../models/userModel.js";
 
-const getJwtSecret = (): string => {
+const getJwtSecret = () => {
   const secret = process.env.JWT_SECRET;
 
   if (!secret) {
@@ -14,10 +13,7 @@ const getJwtSecret = (): string => {
 };
 
 // REGISTER USER
-export const registerUser = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
+export const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
@@ -81,7 +77,7 @@ export const registerUser = async (
         email: normalizedEmail,
       },
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Registration error:", error);
 
     if (error.code === "ER_DUP_ENTRY") {
@@ -100,10 +96,7 @@ export const registerUser = async (
 };
 
 // LOGIN USER
-export const loginUser = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
+export const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
@@ -172,10 +165,7 @@ export const loginUser = async (
 };
 
 // GET CURRENT AUTHENTICATED USER
-export const getCurrentUser = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
+export const getCurrentUser = async (req, res) => {
   try {
     if (!req.userId) {
       res.status(401).json({
@@ -208,3 +198,4 @@ export const getCurrentUser = async (
     });
   }
 };
+

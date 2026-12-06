@@ -1,17 +1,20 @@
-import { FaStore, FaFacebook, FaInstagram, FaTwitter } from "react-icons/fa";
+import {
+  FaStore,
+  FaFacebook,
+  FaInstagram,
+  FaTwitter,
+} from "react-icons/fa";
 
 const Footer = () => {
   return (
     <footer className="footer">
-
       <div className="container">
-
         <div className="row g-4">
-
           <div className="col-md-4">
-
             <h3 className="text-white fw-bold">
-             <span className="me-2"><FaStore /></span>
+              <span className="me-2">
+                <FaStore />
+              </span>
               NOVA STORE
             </h3>
 
@@ -25,7 +28,6 @@ const Footer = () => {
               <FaInstagram />
               <FaTwitter />
             </div>
-
           </div>
 
           <div className="col-md-4">
@@ -41,7 +43,6 @@ const Footer = () => {
             <a href="#">Shipping Policy</a>
             <a href="#">Privacy Policy</a>
           </div>
-
         </div>
 
         <hr />
@@ -49,7 +50,6 @@ const Footer = () => {
         <p className="text-center mb-0">
           © 2026 NOVA STORE. All Rights Reserved.
         </p>
-
       </div>
     </footer>
   );

@@ -1,19 +1,6 @@
-import { Request, Response, NextFunction } from "express";
-import jwt, { JwtPayload } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 
-declare global {
-  namespace Express {
-    interface Request {
-      userId?: number;
-    }
-  }
-}
-
-const authenticateToken = (
-  req: Request,
-  res: Response,
-  next: NextFunction
-): void => {
+const authenticateToken = (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
 
@@ -36,9 +23,7 @@ const authenticateToken = (
       return;
     }
 
-    const decoded = jwt.verify(token, secret) as JwtPayload & {
-      userId?: number;
-    };
+    const decoded = jwt.verify(token, secret);
 
     if (
       typeof decoded.userId !== "number" ||
@@ -63,3 +48,4 @@ const authenticateToken = (
 };
 
 export default authenticateToken;
+

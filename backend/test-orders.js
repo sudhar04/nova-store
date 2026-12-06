@@ -1,10 +1,6 @@
 const BASE_URL = "http://localhost:5000";
 
-async function request(
-  title: string,
-  url: string,
-  options?: RequestInit
-) {
+async function request(title, url, options) {
   console.log(`\n========== ${title} ==========`);
 
   const response = await fetch(url, options);
@@ -23,7 +19,9 @@ async function runOrderTests() {
     `${BASE_URL}/api/auth/login`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify({
         email: "test1796499923405@example.com",
         password: "Test12345",
@@ -40,7 +38,7 @@ async function runOrderTests() {
 
   const token = login.data.token;
 
-  // Place an order using product ID 1.
+  // Place an order using product IDs 1 and 3.
   const order = await request(
     "CREATE ORDER",
     `${BASE_URL}/api/orders`,
