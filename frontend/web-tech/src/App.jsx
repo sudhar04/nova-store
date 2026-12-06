@@ -206,8 +206,9 @@ function ProductDetailsPage({ onAddToCart, onBuyNow }) {
   );
 }
 
+
 /* =========================================
-   LOGIN AND REGISTER PAGE
+   PREMIUM LOGIN AND REGISTER PAGE
 ========================================= */
 
 function LoginPage({
@@ -226,25 +227,25 @@ function LoginPage({
   onSubmit,
   onLogout,
 }) {
+  const [showPassword, setShowPassword] = useState(false);
+
   if (user) {
     return (
-      <section className="container nova-auth-section">
-        <div className="nova-auth-card">
-          <h2>My Account</h2>
+      <section className="nova-auth-section">
+        <div className="nova-account-card">
+          <div className="nova-account-icon">✓</div>
 
-          <div className="alert alert-success mt-4">
-            Welcome, <strong>{user.name}</strong>
-            <br />
-            {user.email}
-          </div>
+          <span className="nova-auth-eyebrow">NOVA STORE ACCOUNT</span>
+          <h2>Welcome, {user.name}!</h2>
+          <p className="nova-account-email">{user.email}</p>
 
-          <Link to="/orders" className="btn btn-primary w-100 mb-3">
-            View My Orders
+          <Link to="/orders" className="nova-auth-submit">
+            View My Orders →
           </Link>
 
           <button
             type="button"
-            className="btn btn-outline-danger w-100"
+            className="nova-auth-logout"
             onClick={onLogout}
           >
             Logout
@@ -255,109 +256,227 @@ function LoginPage({
   }
 
   return (
-    <section className="container nova-auth-section">
-      <div className="nova-auth-card">
-        <span className="nova-section-label">WELCOME TO NOVA STORE</span>
-
-        <h2>
-          {authMode === "login" ? "Welcome Back!" : "Create Your Account"}
-        </h2>
-
-        <p className="text-muted">
-          {authMode === "login"
-            ? "Login to continue shopping."
-            : "Register to start shopping with us."}
-        </p>
-
-        {errorMessage && (
-          <div className="alert alert-danger">{errorMessage}</div>
-        )}
-
-        {message && (
-          <div className="alert alert-info">{message}</div>
-        )}
-
-        <form onSubmit={onSubmit}>
-          {authMode === "register" && (
-            <div className="mb-3">
-              <label htmlFor="customerName" className="form-label">
-                Full Name
-              </label>
-
-              <input
-                id="customerName"
-                type="text"
-                className="form-control"
-                placeholder="Enter your name"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                minLength={2}
-                required
-              />
+    <section className="nova-auth-section">
+      <div className="nova-auth-container">
+        {/* LEFT BRAND PANEL */}
+        <div className="nova-auth-brand">
+          <div className="nova-auth-brand-content">
+            <div className="nova-auth-logo">
+              <span className="nova-auth-logo-icon">✦</span>
+              <span>NOVA STORE</span>
             </div>
-          )}
 
-          <div className="mb-3">
-            <label htmlFor="customerEmail" className="form-label">
-              Email Address
-            </label>
+            <span className="nova-auth-eyebrow">
+              YOUR SMARTER SHOPPING DESTINATION
+            </span>
 
-            <input
-              id="customerEmail"
-              type="email"
-              className="form-control"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              required
-            />
+            <h1>
+              Welcome
+              <br />
+              <span>Back!</span>
+            </h1>
+
+            <p>
+              Sign in to your account to continue shopping,
+              track your orders and discover amazing technology.
+            </p>
+
+            <div className="nova-auth-art">
+              <div className="nova-auth-circle nova-auth-circle-one" />
+              <div className="nova-auth-circle nova-auth-circle-two" />
+
+              <div className="nova-auth-shopping-bag">
+                <span className="nova-auth-bag-handle" />
+                <span className="nova-auth-bag-symbol">✦</span>
+                <span className="nova-auth-bag-text">NOVA</span>
+              </div>
+
+              <div className="nova-auth-mini-bag">
+                <span>✦</span>
+              </div>
+
+              <div className="nova-auth-sparkle sparkle-one">✦</div>
+              <div className="nova-auth-sparkle sparkle-two">✧</div>
+            </div>
           </div>
 
-          <div className="mb-4">
-            <label htmlFor="customerPassword" className="form-label">
-              Password
-            </label>
-
-            <input
-              id="customerPassword"
-              type="password"
-              className="form-control"
-              placeholder="Enter your password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              minLength={8}
-              required
-            />
+          <div className="nova-auth-brand-footer">
+            <span>Premium Technology. Better Living.</span>
+            <span>© 2026 NOVA STORE</span>
           </div>
+        </div>
 
-          <button
-            type="submit"
-            className="btn btn-primary w-100"
-            disabled={loading}
-          >
-            {loading
-              ? "Please wait..."
-              : authMode === "login"
-                ? "Login"
-                : "Create Account"}
-          </button>
-        </form>
+        {/* RIGHT FORM PANEL */}
+        <div className="nova-auth-form-panel">
+          <div className="nova-auth-form-inner">
+            <div className="nova-auth-mobile-logo">
+              <span>✦</span> NOVA STORE
+            </div>
 
-        <p className="text-center mt-4 mb-0">
-          {authMode === "login"
-            ? "Don't have an account?"
-            : "Already have an account?"}{" "}
+            <div className="nova-auth-tabs">
+              <button
+                type="button"
+                className={authMode === "login" ? "active" : ""}
+                onClick={() => setAuthMode("login")}
+              >
+                Sign In
+              </button>
 
-          <button
-            type="button"
-            className="btn btn-link p-0"
-            onClick={() => setAuthMode(
-              authMode === "login" ? "register" : "login"
+              <button
+                type="button"
+                className={authMode === "register" ? "active" : ""}
+                onClick={() => setAuthMode("register")}
+              >
+                Register
+              </button>
+            </div>
+
+            <div className="nova-auth-heading">
+              <span className="nova-auth-eyebrow">
+                {authMode === "login"
+                  ? "WELCOME BACK"
+                  : "JOIN NOVA STORE"}
+              </span>
+
+              <h2>
+                {authMode === "login"
+                  ? "Sign in to your account"
+                  : "Create your account"}
+              </h2>
+
+              <p>
+                {authMode === "login"
+                  ? "Enter your details to continue shopping."
+                  : "Create an account and start exploring."}
+              </p>
+            </div>
+
+            {errorMessage && (
+              <div className="alert alert-danger" role="alert">
+                {errorMessage}
+              </div>
             )}
-          >
-            {authMode === "login" ? "Register" : "Login"}
-          </button>
-        </p>
+
+            {message && (
+              <div className="alert alert-info" role="status">
+                {message}
+              </div>
+            )}
+
+            <form onSubmit={onSubmit} className="nova-auth-form">
+              {authMode === "register" && (
+                <div className="nova-auth-field">
+                  <label htmlFor="customerName">Full Name</label>
+
+                  <div className="nova-auth-input-wrap">
+                    <span className="nova-auth-input-icon">👤</span>
+                    <input
+                      id="customerName"
+                      type="text"
+                      placeholder="Enter your full name"
+                      value={name}
+                      onChange={(event) => setName(event.target.value)}
+                      minLength={2}
+                      autoComplete="name"
+                      required
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div className="nova-auth-field">
+                <label htmlFor="customerEmail">Email Address</label>
+
+                <div className="nova-auth-input-wrap">
+                  <span className="nova-auth-input-icon">✉</span>
+                  <input
+                    id="customerEmail"
+                    type="email"
+                    placeholder="Enter your email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    autoComplete="email"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="nova-auth-field">
+                <label htmlFor="customerPassword">Password</label>
+
+                <div className="nova-auth-input-wrap">
+                  <span className="nova-auth-input-icon">🔒</span>
+
+                  <input
+                    id="customerPassword"
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    minLength={8}
+                    autoComplete={
+                      authMode === "login"
+                        ? "current-password"
+                        : "new-password"
+                    }
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="nova-auth-password-toggle"
+                    onClick={() => setShowPassword((current) => !current)}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                  >
+                    {showPassword ? "Hide" : "Show"}
+                  </button>
+                </div>
+              </div>
+
+              {authMode === "login" && (
+                <div className="nova-auth-extra">
+                  <span>Secure account access</span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="nova-auth-submit"
+                disabled={loading}
+              >
+                {loading
+                  ? "Please wait..."
+                  : authMode === "login"
+                    ? "Sign In →"
+                    : "Create Account →"}
+              </button>
+            </form>
+
+            <div className="nova-auth-switch">
+              {authMode === "login"
+                ? "Don't have an account?"
+                : "Already have an account?"}
+
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthMode(
+                    authMode === "login" ? "register" : "login"
+                  );
+                  setShowPassword(false);
+                }}
+              >
+                {authMode === "login" ? "Register Now" : "Sign In"}
+              </button>
+            </div>
+
+            <p className="nova-auth-security">
+              🔒 Your account information is securely protected.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );
