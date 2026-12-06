@@ -393,3 +393,1106 @@ a {
   align-items: center;
   margin-right: 8px;
 }
+
+
+
+
+/* ================================
+   NOVA STORE - RESPONSIVE HERO
+================================ */
+
+.nova-hero {
+  margin-top: 24px;
+  margin-bottom: 35px;
+}
+
+.nova-hero-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 340px;
+  padding: 38px 48px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #eaf2ff, #dceaff);
+  gap: 30px;
+}
+
+.nova-hero-content {
+  flex: 1;
+  max-width: 520px;
+  z-index: 1;
+}
+
+.nova-hero-tag {
+  display: inline-block;
+  margin-bottom: 15px;
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #d5e5ff;
+  color: #0756d8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nova-hero-content h1 {
+  margin-bottom: 16px;
+  color: #111827;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.nova-hero-content h1 span {
+  display: block;
+  color: #0d6efd;
+}
+
+.nova-hero-content p {
+  max-width: 440px;
+  margin-bottom: 24px;
+  color: #4b5563;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.nova-hero-image-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.nova-hero-image {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.nova-hero-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.nova-hero-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #aab4c3;
+}
+
+.nova-hero-dots span.active {
+  background: #0d6efd;
+}
+
+/* Tablets */
+@media (max-width: 991px) {
+  .nova-hero-banner {
+    min-height: 300px;
+    padding: 30px;
+    gap: 20px;
+  }
+
+  .nova-hero-image {
+    height: 230px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 767px) {
+  .nova-hero {
+    margin-top: 16px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .nova-hero-banner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 25px 20px;
+    gap: 22px;
+  }
+
+  .nova-hero-content {
+    max-width: 100%;
+  }
+
+  .nova-hero-content h1 {
+    font-size: 32px;
+  }
+
+  .nova-hero-content p {
+    font-size: 14px;
+  }
+
+  .nova-hero-image {
+    width: 100%;
+    height: 210px;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 400px) {
+  .nova-hero-banner {
+    padding: 20px 15px;
+  }
+
+  .nova-hero-content h1 {
+    font-size: 27px;
+  }
+
+  .nova-hero-content .btn {
+    width: 100%;
+  }
+
+  .nova-hero-image {
+    height: 175px;
+  }
+}
+
+
+
+/* =================================
+   NOVA STORE CATEGORY SECTION
+================================= */
+
+.nova-category-section {
+  padding-top: 35px;
+  padding-bottom: 40px;
+}
+
+.nova-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.nova-section-label {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: #0d6efd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.nova-section-heading h2 {
+  margin-bottom: 7px;
+  color: #172033;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+}
+
+.nova-section-heading p {
+  margin-bottom: 0;
+  color: #737d8d;
+  font-size: 14px;
+}
+
+.nova-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #0d6efd;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nova-view-all:hover {
+  color: #084298;
+}
+
+.nova-category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 155px;
+  height: 100%;
+  padding: 20px 10px;
+  border: 1px solid #e9edf3;
+  border-radius: 14px;
+  background: #fff;
+  color: #172033;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.nova-category-card:hover {
+  transform: translateY(-5px);
+  border-color: #b8d2ff;
+  box-shadow: 0 9px 25px rgba(13, 110, 253, 0.10);
+  color: #0d6efd;
+}
+
+.nova-category-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin-bottom: 13px;
+  border-radius: 50%;
+  background: #edf4ff;
+  color: #0d6efd;
+  font-size: 27px;
+  transition: background 0.25s ease;
+}
+
+.nova-category-card:hover .nova-category-icon {
+  background: #dceaff;
+}
+
+.nova-category-card h6 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nova-category-arrow {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: #9aa7b8;
+  font-size: 11px;
+}
+
+/* Mobile */
+@media (max-width: 575px) {
+  .nova-category-section {
+    padding-top: 22px;
+    padding-bottom: 25px;
+  }
+
+  .nova-section-heading {
+    align-items: flex-start;
+  }
+
+  .nova-section-heading p {
+    font-size: 12px;
+  }
+
+  .nova-view-all {
+    font-size: 12px;
+    margin-top: 15px;
+  }
+
+  .nova-category-card {
+    min-height: 130px;
+    padding: 15px 8px;
+  }
+
+  .nova-category-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 22px;
+  }
+
+  .nova-category-card h6 {
+    font-size: 12px;
+  }
+}
+
+
+
+/* =========================================
+   NOVA STORE - PRODUCT SECTION
+========================================= */
+
+.nova-products-section {
+  padding-top: 45px;
+  padding-bottom: 55px;
+}
+
+.nova-products-section .nova-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.nova-products-section .nova-section-heading h2 {
+  margin-bottom: 7px;
+  color: #172033;
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 800;
+}
+
+.nova-products-section .nova-section-heading p {
+  margin: 0;
+  color: #778191;
+  font-size: 14px;
+}
+
+/* Search and sorting */
+
+.nova-product-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.nova-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 450px;
+  min-height: 46px;
+  padding: 0 15px;
+  border: 1px solid #e3e8ef;
+  border-radius: 9px;
+  background: #fff;
+  color: #8490a0;
+}
+
+.nova-search-box:focus-within {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.10);
+}
+
+.nova-search-box input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #172033;
+  font-size: 14px;
+}
+
+.nova-sort-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 245px;
+}
+
+.nova-sort-box label {
+  color: #657184;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.nova-sort-box select {
+  min-height: 43px;
+  border-color: #e3e8ef;
+  font-size: 13px;
+}
+
+/* Shop page layout */
+
+/* Product layout - normal home page */
+.nova-shop-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Shop page - sidebar plus products */
+.nova-shop-layout:has(.nova-filter-sidebar) {
+  grid-template-columns: 230px minmax(0, 1fr);
+}
+
+.nova-product-results {
+  width: 100%;
+  min-width: 0;
+}
+
+.nova-product-results > .row {
+  width: 100%;
+}
+
+.nova-shop-layout:has(.nova-filter-sidebar) {
+  grid-template-columns: 230px minmax(0, 1fr);
+}
+
+.nova-product-results {
+  min-width: 0;
+}
+
+.nova-results-count {
+  margin-bottom: 17px;
+  color: #778191;
+  font-size: 13px;
+}
+
+.nova-results-count strong {
+  color: #172033;
+}
+
+/* Filter sidebar */
+
+.nova-filter-sidebar {
+  padding: 20px;
+  border: 1px solid #e9edf3;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.nova-filter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.nova-filter-heading h5 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #172033;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.nova-filter-heading h5 svg {
+  color: #0d6efd;
+}
+
+.nova-filter-heading button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0d6efd;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nova-filter-group {
+  padding: 19px 0;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.nova-filter-group:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.nova-filter-group h6 {
+  margin-bottom: 13px;
+  color: #172033;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.nova-filter-category {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #687487;
+  text-align: left;
+  font-size: 13px;
+}
+
+.nova-filter-category:hover,
+.nova-filter-category.active {
+  color: #0d6efd;
+  font-weight: 700;
+}
+
+.nova-price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nova-price-inputs input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 7px;
+  border: 1px solid #e3e8ef;
+  border-radius: 6px;
+  outline: none;
+  font-size: 12px;
+}
+
+.nova-price-inputs input:focus {
+  border-color: #86b7fe;
+}
+
+.nova-price-inputs span {
+  color: #8490a0;
+}
+
+.nova-filter-group .form-select {
+  min-height: 39px;
+  border-color: #e3e8ef;
+  font-size: 12px;
+}
+
+/* Product cards */
+
+.nova-product-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #e9edf3;
+  border-radius: 13px;
+  background: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nova-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 25px rgba(22, 39, 66, 0.09);
+}
+
+.nova-product-image-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 215px;
+  padding: 18px;
+  overflow: hidden;
+  background: #f7f9fc;
+}
+
+.nova-product-image-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.nova-product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.nova-product-card:hover .nova-product-image {
+  transform: scale(1.05);
+}
+
+.nova-product-badge {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #0d6efd;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.nova-wishlist-btn {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e8edf4;
+  border-radius: 50%;
+  background: #fff;
+  color: #8994a3;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nova-wishlist-btn:hover,
+.nova-wishlist-btn.active {
+  border-color: #ffe0e5;
+  background: #fff0f2;
+  color: #e63956;
+}
+
+.nova-product-info {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+}
+
+.nova-product-category {
+  margin-bottom: 6px;
+  color: #8994a3;
+  font-size: 11px;
+}
+
+.nova-product-title {
+  display: -webkit-box;
+  min-height: 40px;
+  overflow: hidden;
+  color: #172033;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.45;
+  text-decoration: none;
+
+  /* Limit product title to two lines */
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.nova-product-title:hover {
+  color: #0d6efd;
+}
+
+.nova-product-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 9px 0;
+  color: #f5a623;
+  font-size: 12px;
+}
+
+.nova-product-rating span {
+  color: #526071;
+  font-weight: 700;
+}
+
+.nova-product-rating small {
+  color: #8994a3;
+  font-size: 10px;
+}
+
+.nova-product-price {
+  margin: 3px 0 13px;
+  color: #172033;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.nova-add-cart-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  border: 0;
+  border-radius: 7px;
+  background: #0d6efd;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.nova-add-cart-btn:hover {
+  background: #084298;
+}
+
+/* Empty state */
+
+.nova-empty-products {
+  padding: 65px 15px;
+  border: 1px dashed #dce3ec;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.nova-empty-products h5 {
+  color: #172033;
+  font-weight: 750;
+}
+
+.nova-empty-products p {
+  color: #778191;
+  font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+  .nova-shop-layout,
+  .nova-shop-layout:has(.nova-filter-sidebar) {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .nova-filter-sidebar {
+    padding: 15px;
+  }
+
+  .nova-product-image-wrapper {
+    height: 185px;
+  }
+}
+
+@media (max-width: 767px) {
+  .nova-products-section {
+    padding-top: 30px;
+    padding-bottom: 35px;
+  }
+
+  .nova-shop-layout,
+  .nova-shop-layout:has(.nova-filter-sidebar) {
+    grid-template-columns: 1fr;
+  }
+
+  .nova-filter-sidebar {
+    width: 100%;
+  }
+
+  .nova-product-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nova-search-box {
+    max-width: none;
+  }
+
+  .nova-sort-box {
+    width: 100%;
+  }
+
+  .nova-sort-box select {
+    flex: 1;
+  }
+
+  .nova-product-image-wrapper {
+    height: 175px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nova-products-section .nova-section-heading {
+    align-items: flex-start;
+  }
+
+  .nova-products-section .nova-section-heading p {
+    font-size: 12px;
+  }
+
+  .nova-product-image-wrapper {
+    height: 145px;
+    padding: 12px;
+  }
+
+  .nova-product-info {
+    padding: 11px;
+  }
+
+  .nova-product-title {
+    font-size: 12px;
+  }
+
+  .nova-product-price {
+    font-size: 16px;
+  }
+
+  .nova-add-cart-btn {
+    min-height: 37px;
+    font-size: 11px;
+  }
+
+  .nova-product-rating small {
+    font-size: 9px;
+  }
+}
+
+
+
+/* =========================================
+   NOVA STORE - PRODUCT DETAILS
+========================================= */
+
+.nova-details-section {
+  padding-top: 30px;
+  padding-bottom: 60px;
+}
+
+.nova-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  color: #8994a3;
+  font-size: 13px;
+}
+
+.nova-breadcrumb a {
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+.nova-details-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 430px;
+  padding: 35px;
+  border: 1px solid #e9edf3;
+  border-radius: 14px;
+  background: #f7f9fc;
+}
+
+.nova-details-image img {
+  width: 100%;
+  height: 360px;
+  object-fit: contain;
+}
+
+.nova-details-info {
+  padding: 15px 5px;
+}
+
+.nova-details-category {
+  color: #0d6efd;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nova-details-info h1 {
+  margin: 12px 0;
+  color: #172033;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 800;
+}
+
+.nova-details-rating {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.nova-details-rating span {
+  color: #f5a623;
+  font-size: 20px;
+}
+
+.nova-details-rating strong {
+  color: #172033;
+  font-size: 14px;
+}
+
+.nova-details-rating small {
+  color: #8994a3;
+}
+
+.nova-details-price {
+  margin-bottom: 18px;
+  color: #172033;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.nova-details-description {
+  color: #687487;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.nova-details-divider {
+  height: 1px;
+  margin: 22px 0;
+  background: #e9edf3;
+}
+
+.nova-quantity-row {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 23px;
+  color: #172033;
+}
+
+.nova-quantity-control {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #e0e6ef;
+  border-radius: 7px;
+}
+
+.nova-quantity-control button {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: #f7f9fc;
+  color: #172033;
+  font-size: 20px;
+}
+
+.nova-quantity-control button:disabled {
+  color: #b8c0cc;
+  cursor: not-allowed;
+}
+
+.nova-quantity-control span {
+  min-width: 40px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.nova-details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nova-details-actions button {
+  flex: 1;
+  min-height: 47px;
+  font-weight: 700;
+}
+
+.nova-details-benefits {
+  margin-top: 25px;
+  color: #687487;
+  font-size: 13px;
+}
+
+.nova-details-benefits p {
+  margin-bottom: 9px;
+}
+
+/* =========================================
+   NOVA STORE - LOGIN AND REGISTER
+========================================= */
+
+.nova-auth-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 620px;
+  padding-top: 45px;
+  padding-bottom: 45px;
+  background: #f8faff;
+}
+
+.nova-auth-card {
+  width: 100%;
+  max-width: 470px;
+  padding: 35px;
+  border: 1px solid #e9edf3;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(22, 39, 66, 0.06);
+}
+
+.nova-auth-card h2 {
+  margin: 8px 0;
+  color: #172033;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.nova-auth-card > p {
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.nova-auth-card .form-label {
+  color: #344054;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.nova-auth-card .form-control {
+  min-height: 45px;
+  border-color: #e0e6ef;
+  font-size: 14px;
+}
+
+.nova-auth-card .form-control:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.10);
+}
+
+.nova-auth-card form > button {
+  min-height: 45px;
+  font-weight: 700;
+}
+
+/* Responsive product details and login */
+
+@media (max-width: 767px) {
+  .nova-details-section {
+    padding-top: 20px;
+    padding-bottom: 35px;
+  }
+
+  .nova-details-image {
+    min-height: 300px;
+    padding: 20px;
+  }
+
+  .nova-details-image img {
+    height: 260px;
+  }
+
+  .nova-details-info {
+    padding: 10px 0;
+  }
+
+  .nova-details-price {
+    font-size: 25px;
+  }
+
+  .nova-auth-section {
+    min-height: auto;
+    padding: 35px 15px;
+  }
+
+  .nova-auth-card {
+    padding: 25px 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nova-details-actions {
+    flex-direction: column;
+  }
+
+  .nova-details-actions button {
+    width: 100%;
+  }
+
+  .nova-auth-card h2 {
+    font-size: 23px;
+  }
+}
+
+
+
+.category-card {
+  transition: all 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+}

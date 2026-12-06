@@ -4,6 +4,7 @@ import {
   FaInstagram,
   FaTwitter,
 } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -24,24 +25,30 @@ const Footer = () => {
             </p>
 
             <div className="social-icons">
-              <FaFacebook />
-              <FaInstagram />
-              <FaTwitter />
+              <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
+                <FaFacebook />
+              </a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
+                <FaInstagram />
+              </a>
+              <a href="https://www.twitter.com/" target="_blank" rel="noreferrer" aria-label="Twitter">
+                <FaTwitter />
+              </a>
             </div>
           </div>
 
           <div className="col-md-4">
             <h5>Quick Links</h5>
-            <a href="#">Home</a>
-            <a href="#products">Shop</a>
-            <a href="#products">Products</a>
+            <Link to="/">Home</Link>
+            <Link to="/shop">Shop</Link>
+            <Link to="/shop">Products</Link>
           </div>
 
           <div className="col-md-4">
             <h5>Customer Support</h5>
-            <a href="#">Contact Us</a>
-            <a href="#">Shipping Policy</a>
-            <a href="#">Privacy Policy</a>
+            <a href="mailto:support@novastore.com">Contact Us</a>
+            <a href="/">Shipping Policy</a>
+            <a href="/">Privacy Policy</a>
           </div>
         </div>
 
@@ -56,3 +63,4 @@ const Footer = () => {
 };
 
 export default Footer;
+

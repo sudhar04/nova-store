@@ -1,3 +1,6 @@
+
+import { Link } from "react-router-dom";
+
 const categories = [
   { id: 1, name: "Mobiles", icon: "📱" },
   { id: 2, name: "Laptops", icon: "💻" },
@@ -12,7 +15,7 @@ const CategorySection = () => {
     <section className="container section-padding">
       <div className="section-heading">
         <h2>Shop by Category</h2>
-        <a href="#products">View All →</a>
+        <Link to="/shop">View All →</Link>
       </div>
 
       <div className="row g-3">
@@ -21,13 +24,18 @@ const CategorySection = () => {
             className="col-6 col-sm-4 col-md-3 col-lg-2"
             key={category.id}
           >
-            <div className="category-card">
-              <div className="category-icon">
-                {category.icon}
-              </div>
+            <Link
+              to={`/shop?category=${encodeURIComponent(category.name)}`}
+              className="text-decoration-none text-dark"
+            >
+              <div className="category-card">
+                <div className="category-icon">
+                  {category.icon}
+                </div>
 
-              <h6>{category.name}</h6>
-            </div>
+                <h6>{category.name}</h6>
+              </div>
+            </Link>
           </div>
         ))}
       </div>
@@ -36,3 +44,6 @@ const CategorySection = () => {
 };
 
 export default CategorySection;
+
+
+

@@ -4,42 +4,57 @@ import {
   FaHeart,
   FaShoppingCart,
   FaSearch,
+  FaSlidersH,
+  FaArrowRight,
 } from "react-icons/fa";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 
 import api from "../services/api";
 
 const ProductSection = ({
   onAddToCart,
-  searchTerm,
-  onSearchChange,
+  searchTerm = "",
+  onSearchChange = () => {},
 }) => {
   const [products, setProducts] = useState([]);
   const [favorites, setFavorites] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Search, category and sorting states
-  const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortOption, setSortOption] = useState("default");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [minimumRating, setMinimumRating] = useState("0");
 
-  // Fetch products from backend API
-  
-  // Fetch products from backend API
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const isShopPage = location.pathname === "/shop";
+  const requestedCategory = searchParams.get("category") || "All";
+
+  const [selectedCategory, setSelectedCategory] = useState(
+    requestedCategory
+  );
+
+  // Fetch products from the existing backend API.
   const fetchProducts = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
 
       const response = await api.get("/products");
-
-      // Supports both normal Axios responses and unwrapped responses
       const payload = response?.data ?? response;
 
+      // Supports the existing API response format and an array response.
       const fetchedProducts = Array.isArray(payload)
         ? payload
-        : payload?.products;
+        : Array.isArray(payload?.products)
+          ? payload.products
+          : Array.isArray(payload?.data)
+            ? payload.data
+            : null;
 
-      if (!Array.isArray(fetchedProducts)) {
+      if (!fetchedProducts) {
         console.error("Unexpected products API response:", response);
         throw new Error("Invalid products response from server");
       }
@@ -53,62 +68,86 @@ const ProductSection = ({
     }
   }, []);
 
-
   useEffect(() => {
     fetchProducts();
   }, [fetchProducts]);
 
-  // Get unique product categories
+  // Keep the selected category in sync with the URL.
+  useEffect(() => {
+    setSelectedCategory(requestedCategory);
+  }, [requestedCategory]);
+
+  // Get categories from the products returned by the backend.
   const categories = useMemo(() => {
     return [
       "All",
       ...new Set(
         products
-          .map((product) => product.category)
+          .map((product) => String(product.category || "").trim())
           .filter(Boolean)
       ),
     ];
   }, [products]);
 
-  // Search, filter and sort products
+  // Apply search, category, price, rating and sorting filters.
   const filteredProducts = useMemo(() => {
     let result = [...products];
 
-    // Search by product name or category
     if (searchTerm.trim()) {
       const search = searchTerm.toLowerCase().trim();
 
-      result = result.filter(
-        (product) =>
-          product.name.toLowerCase().includes(search) ||
-          product.category.toLowerCase().includes(search)
-      );
+      result = result.filter((product) => {
+        const name = String(product.name || "").toLowerCase();
+        const category = String(product.category || "").toLowerCase();
+
+        return name.includes(search) || category.includes(search);
+      });
     }
 
-    // Filter by category
     if (selectedCategory !== "All") {
       result = result.filter(
-        (product) => product.category === selectedCategory
+        (product) =>
+          String(product.category || "").toLowerCase() ===
+          selectedCategory.toLowerCase()
       );
     }
 
-    // Sort products
+    if (minPrice !== "") {
+      result = result.filter(
+        (product) => Number(product.price) >= Number(minPrice)
+      );
+    }
+
+    if (maxPrice !== "") {
+      result = result.filter(
+        (product) => Number(product.price) <= Number(maxPrice)
+      );
+    }
+
+    if (Number(minimumRating) > 0) {
+      result = result.filter(
+        (product) => Number(product.rating || 0) >= Number(minimumRating)
+      );
+    }
+
     switch (sortOption) {
       case "low-high":
-        result.sort(
-          (a, b) => Number(a.price) - Number(b.price)
-        );
+        result.sort((a, b) => Number(a.price) - Number(b.price));
         break;
 
       case "high-low":
-        result.sort(
-          (a, b) => Number(b.price) - Number(a.price)
-        );
+        result.sort((a, b) => Number(b.price) - Number(a.price));
         break;
 
       case "rating":
         result.sort(
-          (a, b) => Number(b.rating) - Number(a.rating)
+          (a, b) => Number(b.rating || 0) - Number(a.rating || 0)
+        );
+        break;
+
+      case "name":
+        result.sort((a, b) =>
+          String(a.name || "").localeCompare(String(b.name || ""))
         );
         break;
 
@@ -117,9 +156,30 @@ const ProductSection = ({
     }
 
     return result;
-  }, [products, searchTerm, selectedCategory, sortOption]);
+  }, [
+    products,
+    searchTerm,
+    selectedCategory,
+    sortOption,
+    minPrice,
+    maxPrice,
+    minimumRating,
+  ]);
 
-  // Wishlist functionality
+  const handleCategoryChange = (category) => {
+    setSelectedCategory(category);
+
+    const nextParams = new URLSearchParams(searchParams);
+
+    if (category === "All") {
+      nextParams.delete("category");
+    } else {
+      nextParams.set("category", category);
+    }
+
+    setSearchParams(nextParams);
+  };
+
   const toggleFavorite = (id) => {
     setFavorites((previous) =>
       previous.includes(id)
@@ -128,208 +188,298 @@ const ProductSection = ({
     );
   };
 
-  // Loading state
+  const clearFilters = () => {
+    onSearchChange("");
+    setSortOption("default");
+    setMinPrice("");
+    setMaxPrice("");
+    setMinimumRating("0");
+    handleCategoryChange("All");
+  };
+
   if (loading) {
     return (
-      <section className="container section-padding text-center">
+      <section className="container nova-products-section text-center">
         <div className="spinner-border text-primary" role="status">
-          <span className="visually-hidden">Loading...</span>
+          <span className="visually-hidden">Loading products...</span>
         </div>
-        <p className="mt-2">Loading products...</p>
+        <p className="mt-3 text-muted">Loading products...</p>
       </section>
     );
   }
 
-  // Error state
   if (error) {
     return (
-      <section className="container section-padding text-center">
+      <section className="container nova-products-section text-center">
         <p className="text-danger">{error}</p>
         <button
           type="button"
           className="btn btn-outline-primary"
           onClick={fetchProducts}
         >
-          Retry
+          Try Again
         </button>
       </section>
     );
   }
 
   return (
-    <section className="container section-padding" id="products">
-      {/* Section heading */}
-      <div className="section-heading">
+    <section
+      className="container nova-products-section"
+      id="products"
+    >
+      {/* Heading */}
+      <div className="nova-section-heading">
         <div>
-          <h2>Featured Products</h2>
-          <p className="text-muted">
-            Explore our best-selling products
+          <span className="nova-section-label">
+            {isShopPage ? "EXPLORE OUR COLLECTION" : "HANDPICKED FOR YOU"}
+          </span>
+
+          <h2>
+            {isShopPage ? "Shop All Products" : "Featured Products"}
+          </h2>
+
+          <p>
+            {isShopPage
+              ? "Discover technology that fits your lifestyle."
+              : "Explore our latest and best-selling technology."}
           </p>
         </div>
 
-        <a href="#products">View All →</a>
+        {!isShopPage && (
+          <Link to="/shop" className="nova-view-all">
+            View All <FaArrowRight />
+          </Link>
+        )}
       </div>
 
-      {/* Search, category and sorting */}
-      <div className="row g-3 mb-4">
-        <div className="col-12 col-md-5">
-          <div className="input-group">
-            <span className="input-group-text">
-              <FaSearch />
-            </span>
+      {/* Search and sorting */}
+      <div className="nova-product-toolbar">
+        <div className="nova-search-box">
+          <FaSearch />
 
-            <input
-              type="search"
-              className="form-control"
-              placeholder="Search products..."
-              value={searchTerm}
-              onChange={(e) => onSearchChange(e.target.value)}
-              aria-label="Search products"
-            />
-          </div>
+          <input
+            type="search"
+            placeholder="Search products..."
+            value={searchTerm}
+            onChange={(event) => onSearchChange(event.target.value)}
+            aria-label="Search products"
+          />
         </div>
 
-        <div className="col-6 col-md-3">
-          <select
-            className="form-select"
-            value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
-            aria-label="Filter by category"
-          >
-            {categories.map((category) => (
-              <option key={category} value={category}>
-                {category === "All" ? "All Categories" : category}
-              </option>
-            ))}
-          </select>
-        </div>
+        <div className="nova-sort-box">
+          <label htmlFor="product-sort">Sort by:</label>
 
-        <div className="col-6 col-md-4">
           <select
+            id="product-sort"
             className="form-select"
             value={sortOption}
-            onChange={(e) => setSortOption(e.target.value)}
-            aria-label="Sort products"
+            onChange={(event) => setSortOption(event.target.value)}
           >
-            <option value="default">Default Sorting</option>
+            <option value="default">Recommended</option>
             <option value="low-high">Price: Low to High</option>
             <option value="high-low">Price: High to Low</option>
             <option value="rating">Highest Rated</option>
+            <option value="name">Name: A to Z</option>
           </select>
         </div>
       </div>
 
-      {/* Product count */}
-      <p className="text-muted mb-3">
-        Showing {filteredProducts.length} of {products.length} products
-      </p>
+      <div className="nova-shop-layout">
+        {/* Sidebar filters on Shop page */}
+        {isShopPage && (
+          <aside className="nova-filter-sidebar">
+            <div className="nova-filter-heading">
+              <h5>
+                <FaSlidersH /> Filters
+              </h5>
 
-      {/* Product listing */}
-      {filteredProducts.length === 0 ? (
-        <div className="text-center py-5">
-          <h5>No products found</h5>
-          <p className="text-muted">
-            Try another search or category.
-          </p>
+              <button type="button" onClick={clearFilters}>
+                Clear all
+              </button>
+            </div>
 
-          <button
-            type="button"
-            className="btn btn-outline-primary"
-            onClick={() => {
-              onSearchChange("");
-              setSelectedCategory("All");
-              setSortOption("default");
-            }}
-          >
-            Clear Filters
-          </button>
-        </div>
-      ) : (
-        <div className="row g-3 g-md-4">
-          {filteredProducts.map((product) => {
-            const isFavorite = favorites.includes(product.id);
+            <div className="nova-filter-group">
+              <h6>Categories</h6>
 
-            return (
-              <div
-                className="col-6 col-md-4 col-lg-3"
-                key={product.id}
-              >
-                <div className="product-card h-100">
-                  {/* Product image */}
-                  <div className="product-image-wrapper">
-                    {product.badge && (
-                      <span className="product-badge">
-                        {product.badge}
-                      </span>
-                    )}
+              {categories.map((category) => (
+                <button
+                  type="button"
+                  key={category}
+                  className={`nova-filter-category ${
+                    selectedCategory.toLowerCase() === category.toLowerCase()
+                      ? "active"
+                      : ""
+                  }`}
+                  onClick={() => handleCategoryChange(category)}
+                >
+                  <span>{category === "All" ? "All Categories" : category}</span>
+                  {selectedCategory.toLowerCase() === category.toLowerCase() && (
+                    <span>✓</span>
+                  )}
+                </button>
+              ))}
+            </div>
 
-                    {/* Wishlist button */}
-                    <button
-                      type="button"
-                      className={`wishlist-btn ${
-                        isFavorite ? "active" : ""
-                      }`}
-                      onClick={() => toggleFavorite(product.id)}
-                      aria-label={
-                        isFavorite
-                          ? "Remove from wishlist"
-                          : "Add to wishlist"
-                      }
-                      aria-pressed={isFavorite}
-                    >
-                      <FaHeart />
-                    </button>
+            <div className="nova-filter-group">
+              <h6>Price Range (₹)</h6>
 
-                    <img
-                      src={product.image || "/placeholder.png"}
-                      alt={product.name}
-                      className="product-image"
-                      loading="lazy"
-                    />
-                  </div>
+              <div className="nova-price-inputs">
+                <input
+                  type="number"
+                  min="0"
+                  placeholder="Min"
+                  value={minPrice}
+                  onChange={(event) => setMinPrice(event.target.value)}
+                  aria-label="Minimum price"
+                />
 
-                  {/* Product details */}
-                  <div className="product-info">
-                    <small className="text-muted">
-                      {product.category}
-                    </small>
+                <span>–</span>
 
-                    <h6>{product.name}</h6>
-
-                    <div className="rating">
-                      <FaStar />
-                      <span>{Number(product.rating) || 0}</span>
-                      <small>
-                        ({product.reviews ?? "0"})
-                      </small>
-                    </div>
-
-                    <div className="product-bottom">
-                      <h5>
-                        ₹
-                        {Number(product.price).toLocaleString("en-IN")}
-                      </h5>
-                    </div>
-
-                    {/* Add to cart */}
-                    <button
-                      type="button"
-                      className="btn btn-primary w-100 add-cart-btn"
-                      onClick={() => onAddToCart(product)}
-                    >
-                      <FaShoppingCart className="me-2" />
-                      Add to Cart
-                    </button>
-                  </div>
-                </div>
+                <input
+                  type="number"
+                  min="0"
+                  placeholder="Max"
+                  value={maxPrice}
+                  onChange={(event) => setMaxPrice(event.target.value)}
+                  aria-label="Maximum price"
+                />
               </div>
-            );
-          })}
+            </div>
+
+            <div className="nova-filter-group">
+              <h6>Customer Rating</h6>
+
+              <select
+                className="form-select"
+                value={minimumRating}
+                onChange={(event) => setMinimumRating(event.target.value)}
+                aria-label="Minimum customer rating"
+              >
+                <option value="0">All Ratings</option>
+                <option value="4">4 stars & above</option>
+                <option value="3">3 stars & above</option>
+                <option value="2">2 stars & above</option>
+                <option value="1">1 star & above</option>
+              </select>
+            </div>
+          </aside>
+        )}
+
+        {/* Product results */}
+        <div className="nova-product-results">
+          <div className="nova-results-count">
+            <span>
+              Showing <strong>{filteredProducts.length}</strong> of{" "}
+              <strong>{products.length}</strong> products
+            </span>
+          </div>
+
+          {filteredProducts.length === 0 ? (
+            <div className="nova-empty-products">
+              <h5>No products found</h5>
+              <p>Try changing your search or filters.</p>
+
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={clearFilters}
+              >
+                Clear Filters
+              </button>
+            </div>
+          ) : (
+            <div className="row g-3 g-md-4">
+              {filteredProducts.map((product) => {
+                const isFavorite = favorites.includes(product.id);
+                const productPrice = Number(product.price) || 0;
+
+                return (
+                  <div
+                    className="col-6 col-md-4 col-xl-4"
+                    key={product.id}
+                  >
+                    <article className="nova-product-card">
+                      <div className="nova-product-image-wrapper">
+                        {product.badge && (
+                          <span className="nova-product-badge">
+                            {product.badge}
+                          </span>
+                        )}
+
+                        <button
+                          type="button"
+                          className={`nova-wishlist-btn ${
+                            isFavorite ? "active" : ""
+                          }`}
+                          onClick={() => toggleFavorite(product.id)}
+                          aria-label={
+                            isFavorite
+                              ? "Remove from wishlist"
+                              : "Add to wishlist"
+                          }
+                          aria-pressed={isFavorite}
+                        >
+                          <FaHeart />
+                        </button>
+
+                        <Link
+                          to={`/product/${product.id}`}
+                          className="nova-product-image-link"
+                          aria-label={`View ${product.name || "product"} details`}
+                        >
+                          <img
+                            src={product.image || "/placeholder.png"}
+                            alt={product.name || "Product"}
+                            className="nova-product-image"
+                            loading="lazy"
+                          />
+                        </Link>
+                      </div>
+
+                      <div className="nova-product-info">
+                        <small className="nova-product-category">
+                          {product.category || "Technology"}
+                        </small>
+
+                        <Link
+                          to={`/product/${product.id}`}
+                          className="nova-product-title"
+                        >
+                          {product.name || "Unnamed Product"}
+                        </Link>
+
+                        <div className="nova-product-rating">
+                          <FaStar />
+                          <span>{Number(product.rating) || 0}</span>
+                          <small>({product.reviews ?? 0} reviews)</small>
+                        </div>
+
+                        <div className="nova-product-price">
+                          ₹{productPrice.toLocaleString("en-IN")}
+                        </div>
+
+                        <button
+                          type="button"
+                          className="nova-add-cart-btn"
+                          onClick={() => onAddToCart?.(product)}
+                        >
+                          <FaShoppingCart />
+                          Add to Cart
+                        </button>
+                      </div>
+                    </article>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </section>
   );
 };
 
 export default ProductSection;
+
 
