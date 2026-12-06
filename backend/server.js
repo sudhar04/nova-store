@@ -19,7 +19,11 @@ const allowedOrigins = [
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:4173",
+      "https://nova-store-website.vercel.app",
+    ],
     credentials: true,
   })
 );
