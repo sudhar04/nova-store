@@ -9,6 +9,17 @@ import orderRoutes from "./routes/orderRoutes.js";
 
 const app = express();
 
+// Disable ETag caching to prevent stale API responses
+app.set("etag", false);
+
+// Prevent browser caching of API responses
+app.use("/api", (req, res, next) => {
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+  res.setHeader("Pragma", "no-cache");
+  res.setHeader("Expires", "0");
+  next();
+});
+
 // Allowed frontend origins
 const allowedOrigins = [
   "http://localhost:5173",

@@ -23,17 +23,28 @@ const ProductSection = ({
   const [sortOption, setSortOption] = useState("default");
 
   // Fetch products from backend API
+  
+  // Fetch products from backend API
   const fetchProducts = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
 
       const response = await api.get("/products");
-      const fetchedProducts = response.data?.products;
 
-      setProducts(
-        Array.isArray(fetchedProducts) ? fetchedProducts : []
-      );
+      // Supports both normal Axios responses and unwrapped responses
+      const payload = response?.data ?? response;
+
+      const fetchedProducts = Array.isArray(payload)
+        ? payload
+        : payload?.products;
+
+      if (!Array.isArray(fetchedProducts)) {
+        console.error("Unexpected products API response:", response);
+        throw new Error("Invalid products response from server");
+      }
+
+      setProducts(fetchedProducts);
     } catch (err) {
       console.error("Product fetching error:", err);
       setError("Unable to load products. Please try again.");
@@ -41,6 +52,7 @@ const ProductSection = ({
       setLoading(false);
     }
   }, []);
+
 
   useEffect(() => {
     fetchProducts();
