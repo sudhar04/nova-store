@@ -1,33 +1,41 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
 
 import db from "./config/database.js";
 import productRoutes from "./routes/productRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
 
-dotenv.config();
-
 const app = express();
 
-// Middleware
+// Allowed frontend origins
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:4173",
-];
+  "https://nova-store-website.vercel.app",
+  process.env.FRONTEND_URL,
+].filter(Boolean);
 
+// CORS configuration
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "http://localhost:4173",
-      "https://nova-store-website.vercel.app",
-    ],
+    origin: (origin, callback) => {
+      // Allow requests without an Origin header (e.g. server-to-server)
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      console.error("CORS blocked origin:", origin);
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 
+// Body parsing middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -52,6 +60,19 @@ app.use((_req, res) => {
   });
 });
 
+// Error handler
+app.use((error, _req, res, _next) => {
+  console.error("Server error:", error.message);
+
+  res.status(error.message === "Not allowed by CORS" ? 403 : 500).json({
+    success: false,
+    message:
+      error.message === "Not allowed by CORS"
+        ? "Origin not allowed"
+        : "Internal server error",
+  });
+});
+
 // Server configuration
 const PORT = Number(process.env.PORT) || 5000;
 
@@ -63,7 +84,7 @@ const startServer = async () => {
     console.log("MySQL connected successfully");
 
     app.listen(PORT, () => {
-      console.log(`Server running at http://localhost:${PORT}`);
+      console.log(`Server running on port ${PORT}`);
     });
   } catch (error) {
     console.error("Database connection failed:", error);
@@ -72,4 +93,5 @@ const startServer = async () => {
 };
 
 startServer();
+
 
